@@ -1,0 +1,125 @@
+# Agent Instructions: [Service Name]
+
+<!-- 
+This is a template. Copy to your repository and customize.
+This file tells agents how your system works.
+-->
+
+## Overview
+
+**Service**: [Name]
+**Purpose**: [What this service does]
+**Tech Stack**: [Languages, frameworks, databases]
+**Team**: [Owning team and contact]
+
+## Quick Reference
+
+| Task | Command/Process |
+|------|----------------|
+| Run locally | `make run` |
+| Run tests | `make test` |
+| Deploy to staging | Push to `staging` branch |
+| Deploy to production | Merge to `main` |
+| View logs | [Link to logging system] |
+| View metrics | [Link to dashboard] |
+
+## Repository Structure
+
+```
+.
+├── src/                 # Application code
+├── tests/               # Test suites
+├── migrations/          # Database migrations
+├── k8s/                 # Kubernetes manifests
+├── terraform/           # Infrastructure (if applicable)
+├── CONTRACT.md          # Hard rules - read first
+├── DEPLOYMENT.md        # How to deploy
+└── OBSERVABILITY.md     # How to monitor
+```
+
+## Deployment
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed deployment procedures.
+
+**Summary**:
+- Production deployments happen via merge to `main`
+- CI pipeline builds, tests, and pushes container image
+- ArgoCD syncs new image to cluster
+- Canary rollout: 5% → 25% → 100%
+
+## Dependencies
+
+### This Service Depends On
+
+| Service | Purpose | Failure Impact |
+|---------|---------|----------------|
+| auth-service | Authentication | Complete outage |
+| postgres-main | Primary database | Complete outage |
+| redis-cache | Caching | Degraded performance |
+
+### Services That Depend On This
+
+| Service | Usage | Breaking Change Impact |
+|---------|-------|------------------------|
+| api-gateway | Routes /api/v1/users | High - customer facing |
+| admin-panel | User management | Medium - internal |
+
+## Feature Flags
+
+| Flag | Purpose | Default |
+|------|---------|--------|
+| `new-auth-flow` | Redesigned login | off |
+| `enhanced-logging` | Verbose debug logs | off |
+
+Manage flags at: [Link to flag management UI]
+
+## Key Metrics to Monitor
+
+| Metric | Normal Range | Alert Threshold |
+|--------|-------------|------------------|
+| Request rate | 100-500/sec | N/A |
+| Error rate | < 0.1% | > 1% |
+| P50 latency | 20-50ms | > 200ms |
+| P99 latency | 50-150ms | > 500ms |
+
+Dashboard: [Link]
+
+## Common Tasks
+
+### Adding a New Endpoint
+
+1. Add route in `src/routes/`
+2. Add handler in `src/handlers/`
+3. Add tests in `tests/integration/`
+4. Update OpenAPI spec
+5. Run `make test`
+6. Create PR
+
+### Database Migration
+
+1. Create migration file: `make new-migration NAME=add_users_table`
+2. Write forward-only migration
+3. Test on local database
+4. See [DATABASE.md] for schema change rules
+
+### Debugging Production Issues
+
+1. Check error rates: [Dashboard link]
+2. Check recent deployments: [ArgoCD link]
+3. Search logs: [Logging system link]
+4. Check dependencies: [Service mesh dashboard]
+
+## Contacts
+
+| Role | Contact |
+|------|--------|
+| On-call | #team-oncall Slack |
+| Team lead | @username |
+| Security | #security Slack |
+
+## Related Documentation
+
+- [CONTRACT.md](CONTRACT.md) - Hard rules
+- [DEPLOYMENT.md](DEPLOYMENT.md) - Deployment process
+- [OBSERVABILITY.md](OBSERVABILITY.md) - Monitoring guide
+- [API.md](API.md) - API documentation
