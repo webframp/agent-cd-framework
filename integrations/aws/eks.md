@@ -261,8 +261,8 @@ data:
 
 1. **Check ArgoCD** - Is sync in progress?
 2. **Check rollout** - Is it stuck?
-3. **Option A**: Fix forward (preferred)
-4. **Option B**: ArgoCD rollback to previous sync
+3. **Stabilize**: Restore previous ArgoCD sync state to stop the bleeding
+4. **Resolve**: Diagnose root cause and ship a forward fix
 
 ### If Pods Keep Crashing
 

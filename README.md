@@ -9,14 +9,14 @@ Traditional CI/CD pipelines assume humans are the operators. AI agents working o
 - Clear boundaries on what's safe to do autonomously
 - Understanding of deployment topology and dependencies
 - Access to observability signals for diagnosis
-- Guidance on roll-forward (not rollback) practices
+- Guidance on stabilize-then-resolve (not rollback-as-resolution) practices
 - Escalation paths when they're stuck
 
 This framework provides reusable contracts, guidance documents, and integration patterns that teams can adopt incrementally.
 
 ## Core Principles
 
-1. **Time moves forward; so does deployment** - Rollback is a lie. Roll forward with fixes.
+1. **Time moves forward; so does deployment** - "Rollback" is a comforting lie. You're deploying old code into a new world.
 2. **Feature flags are circuit breakers** - Disable problematic code paths without reverting.
 3. **Expand/contract for all changes** - Additive first, migrate, then remove.
 4. **Observability enables diagnosis** - Agents need to understand *why*, not just detect *that*.
@@ -99,7 +99,7 @@ agent-cd-framework/
 
 ## Why Not Just Rollback?
 
-Rollback gives false comfort. When you "rollback" from v1.2.4 to v1.2.3:
+Rollback is a useful emergency brake, but a poor resolution strategy. When you revert from v1.2.4 to v1.2.3:
 
 - Database has new rows from v1.2.4
 - External systems received webhooks
@@ -107,12 +107,12 @@ Rollback gives false comfort. When you "rollback" from v1.2.4 to v1.2.3:
 - Users saw new UI, have expectations
 - Partner APIs adapted to new behavior
 
-You're deploying old code into a **new world**. That's not restoring previous state—it's creating a new, potentially inconsistent state.
+You're deploying old code into a **new world**. That stabilizes the system, but it doesn't resolve the problem.
 
-**Roll forward instead:**
+**Stabilize, then fix forward:**
 
 ```
-v1.2.3 → v1.2.4 (problem) → v1.2.5 (fix)
+v1.2.3 → v1.2.4 (problem) → stabilize → v1.2.5 (fix)
 ```
 
 The fix might disable a feature flag, add a null check, or revert logic—but it's an intentional forward step that accounts for current system state.

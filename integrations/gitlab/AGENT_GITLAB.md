@@ -216,7 +216,7 @@ This way:
 - Git is source of truth
 - ArgoCD handles actual deployment
 - Clear audit trail
-- Rollback = revert commit
+- Stabilization = revert the manifest commit to restore previous deployment target, then ship a forward fix
 
 ## Troubleshooting
 

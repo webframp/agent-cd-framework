@@ -120,7 +120,7 @@ Use for:
 - [ ] Not in freeze period
 - [ ] Change reviewed (if required)
 - [ ] Feature flag configured (if applicable)
-- [ ] Rollback plan understood (forward fix, not revert)
+- [ ] Stabilization plan understood (flag disable, restore previous deployment target)
 ```
 
 ### Post-Deploy
@@ -160,17 +160,17 @@ Use for:
 
 ### Rollout Failure (Health Check)
 
-1. Rollout will auto-pause or rollback
+1. Platform will auto-pause rollout or restore previous pods (stabilization)
 2. Check pod logs: `kubectl logs -l app=service-name`
 3. Check events: `kubectl describe deployment`
-4. Fix issue and redeploy
+4. Diagnose root cause and redeploy with fix
 
 ### Post-Deploy Issues
 
-1. **Don't rollback** - roll forward
-2. Can you disable a feature flag? Do that first.
+1. **Stabilize first** — can you disable a feature flag? Do that.
+2. If no flag, restore previous deployment target to stop the bleeding
 3. Diagnose root cause
-4. Ship fix
+4. Ship forward fix
 5. If stuck > 15 minutes, escalate
 
 ## Multi-Service Deployments
@@ -204,4 +204,4 @@ For tightly coupled changes:
 1. Create deployment plan document
 2. Get human approval
 3. Execute in order with verification steps
-4. Have rollback *forward* plan for each step
+4. Have stabilization plan for each step (restore previous state, then fix forward)
