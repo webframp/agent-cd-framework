@@ -22,9 +22,11 @@ This framework bridges the gap: enabling agent velocity while maintaining produc
 
 ### 1. Time Moves Forward; So Does Deployment
 
-**Rollback is a comforting lie.**
+**"Rollback" is a comforting lie — not because the mechanism is wrong, but because the word implies you've restored previous state. You haven't.**
 
-When you "rollback" from v1.2.4 to v1.2.3, you're not restoring the previous system state. You're deploying old code into a world that v1.2.4 changed:
+Platform-level health checks that replace failing pods with a previous known-good version are a safety net. They buy you time. The anti-pattern is treating that safety net as the *resolution* — declaring the incident over because Kubernetes auto-reverted, without understanding what went wrong or accounting for state changes that occurred during the failed deployment.
+
+When you revert from v1.2.4 to v1.2.3, you're not restoring the previous system state. You're deploying old code into a world that v1.2.4 changed:
 
 | What Changed During v1.2.4 | Can You Undo It? |
 |---------------------------|------------------|
@@ -35,10 +37,10 @@ When you "rollback" from v1.2.4 to v1.2.3, you're not restoring the previous sys
 | Partner API adaptations | No |
 | Search indices restructured | Expensive |
 
-**Roll forward instead:**
+Reverting the deployment target *stabilizes* the system. It does not *resolve* the problem. Resolution is a forward step:
 
 ```
-v1.2.3 → v1.2.4 (problem) → v1.2.5 (fix)
+v1.2.3 → v1.2.4 (problem) → stabilize → v1.2.5 (fix)
 ```
 
 v1.2.5 is an intentional step that:
@@ -47,23 +49,23 @@ v1.2.5 is an intentional step that:
 - Fixes the root cause
 - Handles data created during v1.2.4
 
-This isn't just philosophical—it changes how agents operate. Instead of:
+This distinction changes how agents operate. Instead of:
 
 ```
-Agent deploys → Problem detected → Trigger rollback → Hope it works
+Agent deploys → Problem detected → Platform stabilizes → Incident "resolved"
 ```
 
 We get:
 
 ```
-Agent deploys → Problem detected → Diagnose cause → Ship fix
+Agent deploys → Problem detected → Platform stabilizes → Agent diagnoses → Agent ships fix
 ```
 
-The agent stays in the loop, understands the problem, and fixes it.
+The agent stays in the loop, understands the problem, and resolves it. Stabilization is step one, not the last step.
 
 ### 2. Feature Flags Are Circuit Breakers
 
-Feature flags enable instant "rollback" without actually rolling back:
+Feature flags enable instant stabilization without reverting a deployment:
 
 ```python
 if feature.enabled("new-checkout-flow", user):
@@ -157,7 +159,7 @@ Agent commits to Git
 The platform handles:
 - Image building and scanning
 - Progressive rollout
-- Automatic rollback on health check failure
+- Automatic rollout halt and pod replacement on health check failure
 - Traffic shifting
 
 The agent handles:

@@ -20,7 +20,7 @@ Rules for safe database schema changes and data operations.
 - Make migrations forward-only
 - Test migrations on production-size data copy
 - Plan for code that handles both old and new schema
-- Include rollback *forward* plan (new migration that undoes changes)
+- Include forward-fix migration (new migration that undoes changes)
 
 ## Expand/Contract Pattern
 
@@ -105,7 +105,7 @@ LIMIT 10000;
 - [ ] Expected duration estimated
 - [ ] Off-peak timing confirmed
 - [ ] Monitoring dashboards open
-- [ ] Rollback *forward* migration prepared
+- [ ] Forward-fix migration prepared
 - [ ] Code deployed that handles both schema states
 
 ### During Migration
@@ -118,7 +118,7 @@ LIMIT 10000;
 
 - Verify data integrity
 - Monitor application metrics for 30 minutes
-- Keep rollback migration ready for 24 hours
+- Keep forward-fix migration ready for 24 hours
 
 ## Emergency Data Recovery
 

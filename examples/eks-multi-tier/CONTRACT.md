@@ -58,7 +58,7 @@ Hard rules that agents must follow. No exceptions without human approval.
 
 - Use expand/contract pattern
 - Test migrations on staging with prod-size data
-- Have rollback-forward migration ready
+- Have forward-fix migration ready
 
 ## Escalation
 
